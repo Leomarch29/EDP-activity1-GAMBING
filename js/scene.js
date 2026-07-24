@@ -35,7 +35,7 @@ scene.add(sun);
 scene.add(new THREE.AmbientLight(0x406080, 0.55));
 
 const island = new THREE.Mesh(
-  new THREE.CylinderGeometry(18, 20, 1.2, 32),
+  new THREE.CylinderGeometry(70, 20, 1.2, 70),
   new THREE.MeshStandardMaterial({ color: 0x2d6a3e, roughness: 0.92 })
 );
 island.position.y = -0.6;
@@ -107,15 +107,18 @@ const spots = [
   // { name: 'Market', color: 0xc8b090, x: 6, z: 4, w: 3, h: 3, d: 4 },
   // { name: 'Pier', color: 0x8a7858, x: -3, z: -5, w: 5, h: 1.5, d: 2 },
   // { name: 'School', color: 0xf0e8d8, x: -1, z: 6, w: 4, h: 3.5, d: 3 },
-  // { name: 'Library', color: 0x32a852, x: -12, z: 12, w: 4, h: 3.5, d: 3 },
+  //  { name: 'Market', color: 0xc8b090, x: 6, z: 4, w: 3, h: 3, d: 4 }
   // { name: 'Park', color: 0x32a852, x: -4, z: 15, w: 4, h: 3.5, d: 3 },
   // { name: 'Cafe', color: 0x32a852, x: 0, z: 10, w: 4, h: 3.5, d: 3 },
-  { name: 'MARKET', color: 0x2596be, x: -2, z: 1, w: 3, h: 5, d: 5},
-   { name: 'HARKISHA', color: 0x2596be, x: -7, z: 3.1, w: 4, h: 1.1, d: 2},
-   { name: 'IGSS', color: 0x2596be, x: -1, z: 10, w: 2, h: 1.2, d: 2},
-   { name: 'IFI', color: 0x2596be, x: -3, z: 5, w: 3.1, h: 1.2, d: 2.2},
-   { name: 'PCC', color: 0x2596be, x: 2, z: 3.4, w: 3.1, h: 1.2, d: 2.2},
-    { name: 'HOME', color: 0x2596be, x: .9, z: 6.3, w: 5, h: 2.2, d: 5.5},
+  { name: 'SOCORRO PARK', color: 0x330202, x: -6, z: 5.3, w: 10, h: 1.2, d: 10},
+  { name: 'SOCORRO GYM', color: 0xe8ede7, x: -5, z: -3.9, w: 8, h: 1.4, d: 6},
+  { name: 'IFI CHURCH', color: 0x1b8eba, x: -10.5, z: 12.9, w: 4.5, h: 1.4, d: 3},
+  { name: 'GUILS PHARMACY', color: 0xf36527, x: 2.2, z: 2.3, w: 2.5, h: 2.4, d: 3.5},
+   { name: 'MAD HOUSE', color: 0x8f3007, x: 5.5, z: 1.8, w: 2., h: 1.4, d: 2.5},
+   { name: 'SOCORRO J&T', color: 0x521c06, x: 14.1, z: 2.2, w: 2.9, h: 1, d: 3},
+   { name: 'COLYN GUEST HOUSE', color: 0x1822ed, x: 9.5, z: 2.4, w: 4., h: 1.7, d: 3.5},
+   { name: 'HARKISHA RESORT', color: 0x18eda6, x: 4, z: -2.4, w: 6., h: 2, d: 3.5},
+   { name: 'TARUC BRGY HALL.', color: 0xed18ea, x: 17.3, z: 1.9, w: 1.4, h: 1, d: 2.2},
 ];
 
 spots.forEach((spot) => {
