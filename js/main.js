@@ -33,7 +33,7 @@ window.addEventListener('load', function () {
 /* ================================================================== STEP 3
  * Listen: mousemove → onMouseMove
  * ================================================================== */
- window.addEventListener('mousemove', onMouseMove);
+window.addEventListener('mousemove', onMouseMove);
 
 /* ================================================================== STEP 4
  * Listen: click on canvas → onClick
