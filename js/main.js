@@ -62,8 +62,8 @@ function animate() {
 
   /* STEP 0B — continuous camera orbit (uncomment the 4 lines below) */
   const t = Date.now() * 0.00025;
-  edpCamera.position.x = 14 + Math.sin(t) * 30;
-  edpCamera.position.z = 20 + Math.cos(t) * 30;
+  edpCamera.position.x = 14 + Math.sin(t) * 40;
+  edpCamera.position.z = 20 + Math.cos(t) * 40;
   edpCamera.lookAt(0, 2, 0);
 
   edpRenderer.render(edpScene, edpCamera);

@@ -20,7 +20,7 @@ const camera = new THREE.PerspectiveCamera(
   0.5,
   200
 );
-camera.position.set(14, 16, 20);
+camera.position.set(15, 16, 20);
 camera.lookAt(0, 2, 0);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -52,7 +52,7 @@ scene.add(water);
 
 const buildings = [];
 
-const grid = new THREE.GridHelper(36, 18, 0x7dd3fc, 0x1e3a5f);
+const grid = new THREE.GridHelper(100, 80, 0x7dd3fc, 0x1e3a5f);
 grid.position.y = 0.02;
 scene.add(grid);
 
@@ -80,19 +80,19 @@ function makeAxisLabel(text, colorHex) {
 }
 
 const labelPX = makeAxisLabel('+X', 0xff6b6b);
-labelPX.position.set(13, 1.2, 0);
+labelPX.position.set(50, 1.2, 0);
 scene.add(labelPX);
 
 const labelNX = makeAxisLabel('-X', 0xff6b6b);
-labelNX.position.set(-13, 1.2, 0);
+labelNX.position.set(-50, 1.2, 0);
 scene.add(labelNX);
 
 const labelPZ = makeAxisLabel('+Z', 0x60a5fa);
-labelPZ.position.set(0, 1.2, 13);
+labelPZ.position.set(0, 1.2, 50);
 scene.add(labelPZ);
 
 const labelNZ = makeAxisLabel('-Z', 0x60a5fa);
-labelNZ.position.set(0, 1.2, -13);
+labelNZ.position.set(0, 1.2, -50);
 scene.add(labelNZ);
 
 /*
@@ -133,6 +133,64 @@ spots.forEach((spot) => {
   scene.add(mesh);
   buildings.push(mesh);
 });
+
+const tree = new THREE.Group();
+
+
+const trunk = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.2, 0.2, 2),
+  new THREE.MeshStandardMaterial({ color: 0x8b5a2b })
+);
+trunk.position.y = 1; // half of trunk height
+tree.add(trunk);
+
+
+const leaves = new THREE.Mesh(
+  new THREE.SphereGeometry(1, 7.3, 5.5),
+  new THREE.MeshStandardMaterial({ color: 0x228b22 })
+);
+leaves.position.y = 2; // on top of trunk
+tree.add(leaves);
+
+
+tree.position.set(8, 0, -1);
+scene.add(tree);
+
+const tree2 = tree.clone();
+tree2.position.set(1, 0, 6);
+scene.add(tree2);
+
+const tree3 = tree.clone();
+tree3.position.set(-12, 0, 1);
+scene.add(tree3);
+
+const tree4 = tree.clone();
+tree4.position.set(-1, 0, 11);
+scene.add(tree4);
+
+const tree5 = tree.clone();
+tree5.position.set(-7, 0, 11);
+scene.add(tree5);
+
+const tree6 = tree.clone();
+tree6.position.set(12.1, 0, 1.5);
+scene.add(tree6);
+
+const tree7 = tree.clone();
+tree7.position.set(-12, 0, 1);
+scene.add(tree7);
+
+const tree8 = tree.clone();
+tree7.position.set(-20, 0, 1);
+scene.add(tree8);
+
+const sunSphere = new THREE.Mesh(
+  new THREE.SphereGeometry(1.5, 32, 32), // radius 2
+  new THREE.MeshBasicMaterial({ color: 0xfff0d0, emissive: 0xfff0d0 })
+);
+sunSphere.position.copy(sun.position); // place sphere where the light is
+scene.add(sunSphere);
+
 
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2(-9999, -9999);
