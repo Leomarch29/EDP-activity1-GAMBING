@@ -11,8 +11,8 @@
 const hud = document.getElementById('hud');
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0a1628);
-scene.fog = new THREE.Fog(0x0a1628, 35, 100);
+scene.background = new THREE.Color(0xb8e8ec);
+scene.fog = new THREE.Fog(0x46b1d5, 35, 100);
 
 const camera = new THREE.PerspectiveCamera(
   50,
